@@ -563,63 +563,49 @@ function renderCourse(){
 }
 
 function renderAnnouncements(){
-  const entries = Array.from(document.querySelectorAll('#announcementSource .announcement-entry')).map(el => ({
-    date: (el.dataset.date || '').trim(),
-    body: cleanText(el)
-  }));
-  entries.sort((a,b)=> b.date.localeCompare(a.date));
- 
   const list = document.getElementById('announcementList');
-  if(entries.length === 0){
+  const sorted = [...announcements].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+
+  if(sorted.length === 0){
     list.innerHTML = `<div class="empty-state">尚無公告</div>`;
     return;
   }
-  list.innerHTML = entries.map(item => `
+
+  list.innerHTML = sorted.map(item => `
     <div class="announcement">
-      <div class="date">${escapeHtml(item.date || '—')}</div>
-      <div class="body">${escapeHtml(item.body)}</div>
+      <div class="date">${escapeHtml(item.date || '')}</div>
+      <div class="body">${escapeHtml(item.body || '')}</div>
     </div>
   `).join('');
- 
-  return entries;
 }
- 
+
 function renderHandouts(){
-  const entries = Array.from(document.querySelectorAll('#handoutSource .handout-entry')).map(el => ({
-    published: (el.dataset.published || '').trim(),
-    updated: (el.dataset.updated || el.dataset.published || '').trim(),
-    link: (el.dataset.link || '').trim(),
-    title: cleanText(el.querySelector('.handout-entry-title')),
-    description: cleanText(el.querySelector('.handout-entry-desc'))
-  }));
-  entries.sort((a,b)=> a.published.localeCompare(b.published));
- 
   const grid = document.getElementById('handoutGrid');
-  if(entries.length === 0){
+  const sorted = [...handouts].sort((a,b)=> (a.published||'').localeCompare(b.published||''));
+
+  if(sorted.length === 0){
     grid.innerHTML = `<div class="empty-state">尚無講義發布</div>`;
-    return entries;
+    return;
   }
- 
-  grid.innerHTML = entries.map((item, idx) => `
+
+  grid.innerHTML = sorted.map((item, idx) => `
     <div class="handout-card">
       <div class="h-meta">
         <div class="no-badge">NO. ${String(idx+1).padStart(2,'0')}</div>
         <div class="h-dates">
           <span>發布 ${escapeHtml(item.published || '—')}</span>
-          <span>更新 ${escapeHtml(item.updated || '—')}</span>
+          <span>更新 ${escapeHtml(item.updated || item.published || '—')}</span>
         </div>
       </div>
       <div class="h-main">
         <div class="h-title">${escapeHtml(item.title || '未命名講義')}</div>
-        <div class="h-desc">${escapeHtml(item.description)}</div>
+        <div class="h-desc latex-target">${escapeHtml(item.description || '')}</div>
       </div>
       <div class="h-actions">
         <button class="btn btn-primary" ${item.link ? '' : 'disabled'} onclick="openLink('${encodeURIComponent(item.link||'')}')">開啟講義</button>
       </div>
     </div>
   `).join('');
- 
-  return entries;
 }
   
 function renderLastUpdated(){
