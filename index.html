@@ -418,8 +418,7 @@ const courseInfo = {
 // 公告（顯示在「首頁」分頁，會自動依日期由新到舊排序，不用手動排順序）
 // 新增公告：複製一組 { ... } 貼在陣列最後，記得中間用逗號隔開
 const announcements = [
-  { date: "2026-07-23", body: "課程網站建置完成，之後的公告會發布在這裡。" }
-  , { date: "2026-08-01", body: "第一次上課時間異動，請留意。" }
+  { date: "2026-07-23", body: "網站更新完成，未來有新資訊會在這裡公告。" }
 ];
 
 // 講義（顯示在「講義發布」分頁，會自動依「發布日期」由舊到新排序）
@@ -428,18 +427,122 @@ const announcements = [
 // link 欄位請貼雲端硬碟的分享連結
 const handouts = [
   {
-    title: "第一週：課程介紹",
+    title: "Chapter 1. Review on Group",
     published: "2026-07-23",
     updated: "2026-07-23",
-    description: "課程大綱與學習目標，包含基本符號說明，例如線性函數 $f(x) = ax + b$。",
-    link: "https://drive.google.com/"
+    description: "In this handout, we simply review some basic tools in group theory which mentioned in algebra online.",
+    link: "https://drive.google.com/file/d/1QKUjOGD8jzuxqx9z5EQ7WvHZNqguXlrN/view?usp=sharing"
   }
  , {
-     title: "第二週：範例講義標題",
-     published: "2026-07-30",
-     updated: "2026-07-30",
-     description: "講義說明文字，可以換行，也可以寫數學式，例如 $$\\int_0^1 x^2 \\, dx = \\frac{1}{3}$$",
-     link: "https://drive.google.com/"
+     title: "Chapter 2. Transpositions and Alternating Groups",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "In this topic, we discover more about the elements in $S_n$, especially the important subgroup: Alternating group $A_n$.",
+     link: "https://drive.google.com/file/d/1gtvvLcpcfYsh89FsA_5jS4UnEZ4U46uD/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.1 Basic Ideas (for group actions)",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "From now on, we start discussing the topic about Group Actions. The first section is the overviewing of actions, including the nouns explination and some basic tools.",
+     link: "https://drive.google.com/file/d/1v2fLsXV4KIKHTlw3TE9nCbMi8YXSy_-d/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.2 Orbits and Stabilizers",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "Orbits and Stabilizers are important concept in actions. The orbits, in fact, gives a partition of the acted set and induce the Orbit-Stabilizer theorem, which is powerful when counting orders.",
+     link: "https://drive.google.com/file/d/13QJTOTlSKDhtLwcv9Z97LqjhiSajjVPr/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.3 Burnside's Lemma",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "One direct application of Orbit-Stabilizer theorem is the Burnside's Lemma in combinatorics, which is useful on the symmetric counting.",
+     link: "https://drive.google.com/file/d/1ylb13qvV9zuX128GoWRjwO5KOkOdwJj4/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.4 Left Multiplication",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "The following is an common action, called the left multiplicatipn, which is the most easist and common action. We will use this type of action to prove Cayley theorem, the fundation of the representation theory.",
+     link: "https://drive.google.com/file/d/1VTg7fb2lR_2NmZ9NsKgbDgB9k_RlYyx3/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.5 Cauchy's Theorem",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "It's well-known that the converse of Lagrange's theorem is generally false. This time, we will prove the special case of the converse statement of Lagrange's: the Cauchy theorem, via a special type of action.",
+     link: "https://drive.google.com/file/d/1-d1bk65kG5mbATSODFLv029Fmk11haKO/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.6 Conjugation",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "The second common type of action is the conjugation, which is very similar to the concept about normality. We will use this action to prove various result of group theory.",
+     link: "https://drive.google.com/file/d/152Nz7IqNrNEKQh0X33NyIEzUFrzJp3F8/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.7 Sylow's Theorem",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "One application of conjugation is the famous result in groups: Sylow's theorem, which will appear in almost everywhere in your trip in algebra.",
+     link: "https://drive.google.com/file/d/1wTtm9byGRVIhcsPf0ZUQRlSp6dy6ewfB/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.8 Simplicity of $A_n$",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "The end of action is the nightmare of most student studying algebra: the simplicity of $A_n$ when $n\geqslant 5$. In our discussion, we use the conjugation and induction to prove the important result relative to the classification of simple groups.",
+     link: "https://drive.google.com/file/d/1wTtm9byGRVIhcsPf0ZUQRlSp6dy6ewfB/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 3.8 Simplicity of $A_n$",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "The end of action is the nightmare of most student studying algebra: the simplicity of $A_n$ when $n\geqslant 5$. In our discussion, we use the conjugation and induction to prove the important result relative to the classification of simple groups.",
+  }
+  , {
+     title: "Chapter 4.1 Basic Ideas (for rings)",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "The following discussion is the story of ring theory. In the beginning, we still give some preview and some basic ideas and tools you need.",
+     link: "https://drive.google.com/file/d/1nnJS4-W22iM0jxeo8O-TSg-SG5PHCTGG/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 4.2 Ring Homomorphisms and Quotient Rings",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "Same as what we did in group. We may also develop the homomorphism structure on rings and also the quotient. Then it naturally induces the isomorphism theorems.",
+     link: "https://drive.google.com/file/d/1VjV2zSyiZZv2j2_fPwQ40gRcc2UD2cWI/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 4.3 Ideal Theory",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "In this section, we focus on the structure of ideals. Principal ideals, prime ideals and maximal ideals are the main charaters in this section.",
+     link: "https://drive.google.com/file/d/1V5uDT1zmDTLUBxAEIKDiR3h-4O1HQvoH/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 4.4 Chinese Remainder Theorem",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "In the end of baby ring theory, we introduce the generalized version of Chinese Remainder Theorem (CRT), which you may studied in number theory.",
+     link: "https://drive.google.com/file/d/1EnqBVlgkdvGEDaYUWSnDZSpzi338fqdF/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 5.1 Euclidean Domain",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "In chapter 5, we aim to discovery some structure on the special cases of ring. This first one is the Euclidean Domain (ED), an integral domain with a Euclidean function (or a norm).",
+     link: "https://drive.google.com/file/d/1pFamqlvvWX4RjsVMCbLM2KhP9zK9H1tK/view?usp=sharing"
+  }
+  , {
+     title: "Chapter 5.2 Principal Ideal Domain",
+     published: "2026-07-23",
+     updated: "2026-07-23",
+     description: "Next one is the Principal Ideal Domian (PID), an integral domain whose ideals are all principal. Two further tools (ACC and Dedekind-Hasse norm) will be introduced.",
+     link: "https://drive.google.com/file/d/1pFamqlvvWX4RjsVMCbLM2KhP9zK9H1tK/view?usp=sharing"
   }
 ];
 
