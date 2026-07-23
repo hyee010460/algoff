@@ -363,8 +363,8 @@
 
   <header class="masthead">
     <div>
-      <div class="masthead-title" id="courseTitleDisplay">課程名稱</div>
-      <div class="masthead-sub">課程講義發布 · Lecture Handout Archive</div>
+      <div class="masthead-title" id="courseTitleDisplay">Algebra Offline</div>
+      <div class="masthead-sub">講義與訊息公告 · Lecture Handout  & Announcements</div>
     </div>
     <div class="masthead-meta" id="lastUpdatedDisplay"></div>
   </header>
@@ -399,7 +399,7 @@
         <span class="txt">講義發布</span>
       </div>
 
-      <div class="handout-intro">依發布日期排列，點選「開啟講義」前往雲端硬碟連結。說明欄支援 LaTeX 語法（以 $...$ 或 $$...$$ 標示）。</div>
+      <div class="handout-intro">點選「開啟講義」前往雲端硬碟連結。</div>
 
       <div class="handout-grid" id="handoutGrid"></div>
 
@@ -409,24 +409,17 @@
 </div>
 
 <script>
-/* ============================================================
-   ▼▼▼ 網站內容都寫在這裡，不需要任何登入後台 ▼▼▼
-   要更新課程說明、公告或講義，直接改下面的資料，
-   存檔後把這個 index.html 重新上傳(commit)到 GitHub，
-   網站就會自動更新。
-   ============================================================ */
-
 // 課程說明（顯示在「首頁」分頁）
 const courseInfo = {
-  title: "課程名稱",
-  description: "在此填寫課程說明：包含課程目標、每週進度安排、評分方式與注意事項等，換行可直接照打。"
+  title: "Algebra Offline",
+  description: "Algebra Offline is a offline study group during 114-3. The main topics will be chapter 4-9 of Dummit and Foote's book. If time permits, we will also discuss the topic about modules or Galois theory."
 };
 
 // 公告（顯示在「首頁」分頁，會自動依日期由新到舊排序，不用手動排順序）
 // 新增公告：複製一組 { ... } 貼在陣列最後，記得中間用逗號隔開
 const announcements = [
   { date: "2026-07-23", body: "課程網站建置完成，之後的公告會發布在這裡。" }
-  // , { date: "2026-08-01", body: "第一次上課時間異動，請留意。" }
+  , { date: "2026-08-01", body: "第一次上課時間異動，請留意。" }
 ];
 
 // 講義（顯示在「講義發布」分頁，會自動依「發布日期」由舊到新排序）
@@ -441,13 +434,13 @@ const handouts = [
     description: "課程大綱與學習目標，包含基本符號說明，例如線性函數 $f(x) = ax + b$。",
     link: "https://drive.google.com/"
   }
-  // , {
-  //   title: "第二週：範例講義標題",
-  //   published: "2026-07-30",
-  //   updated: "2026-07-30",
-  //   description: "講義說明文字，可以換行，也可以寫數學式，例如 $$\\int_0^1 x^2 \\, dx = \\frac{1}{3}$$",
-  //   link: "https://drive.google.com/"
-  // }
+ , {
+     title: "第二週：範例講義標題",
+     published: "2026-07-30",
+     updated: "2026-07-30",
+     description: "講義說明文字，可以換行，也可以寫數學式，例如 $$\\int_0^1 x^2 \\, dx = \\frac{1}{3}$$",
+     link: "https://drive.google.com/"
+  }
 ];
 
 /* ============================================================
